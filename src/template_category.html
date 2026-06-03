@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html class="dark" lang="cs">
+<html lang="cs">
 <head>
     <script>
         // Dark/Light Mode Bootstrapper to prevent flicker
         (function() {
-            const savedTheme = localStorage.getItem('theme') || 'dark';
-            if (savedTheme === 'light') {
-                document.documentElement.classList.remove('dark');
-            } else {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            if (savedTheme === 'dark') {
                 document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
             }
         })();
     </script>
@@ -221,21 +221,23 @@
 </head>
 <body class="font-body-md text-body-md overflow-x-hidden">
 <!-- TopNavBar -->
-<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-gutter h-16 max-w-container-max mx-auto bg-background border-b border-outline-variant/30">
-    <div class="flex items-center gap-8">
-        <a class="font-headline-md text-headline-md font-bold text-primary tracking-tighter" href="/">tech-recenze.cz</a>
-        <nav class="hidden md:flex gap-6">
-            <a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-caps text-label-caps" href="/category/chytra-domacnost/">Chytrá domácnost</a>
-            <a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-caps text-label-caps" href="/category/audio/">Audio</a>
-            <a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-caps text-label-caps" href="/category/gadgets/">Gadgety</a>
-        </nav>
-    </div>
-    <div class="flex items-center gap-4">
-        <a href="/" class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all">home</a>
-        <button onclick="toggleTheme()" class="w-10 h-10 rounded-full flex items-center justify-center bg-slate-800/10 hover:bg-slate-800/20 dark:bg-white/10 dark:hover:bg-white/20 text-slate-800 dark:text-slate-200 border border-slate-800/10 dark:border-white/10 transition-all" title="Přepnout vzhled">
-            <span class="material-symbols-outlined theme-toggle-icon">light_mode</span>
-        </button>
-        <button class="hidden md:block bg-primary text-on-primary-container px-4 py-2 rounded-xl font-label-caps text-label-caps font-bold hover:brightness-110 active:scale-95 transition-all">Sign In</button>
+<header class="fixed top-0 left-0 w-full z-50 h-16 bg-background border-b border-outline-variant/30">
+    <div class="max-w-container-max mx-auto h-full flex justify-between items-center px-margin-mobile md:px-gutter">
+        <div class="flex items-center gap-8">
+            <a class="font-headline-md text-headline-md font-bold text-primary tracking-tighter" href="/">tech-recenze.cz</a>
+            <nav class="hidden md:flex gap-6">
+                <a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-caps text-label-caps" href="/category/chytra-domacnost/">Chytrá domácnost</a>
+                <a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-caps text-label-caps" href="/category/audio/">Audio</a>
+                <a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-caps text-label-caps" href="/category/gadgets/">Gadgety</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-4">
+            <a href="/" class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all">home</a>
+            <button onclick="toggleTheme()" class="w-10 h-10 rounded-full flex items-center justify-center bg-slate-800/10 hover:bg-slate-800/20 dark:bg-white/10 dark:hover:bg-white/20 text-slate-800 dark:text-slate-200 border border-slate-800/10 dark:border-white/10 transition-all" title="Přepnout vzhled">
+                <span class="material-symbols-outlined theme-toggle-icon">light_mode</span>
+            </button>
+            <button class="hidden md:block bg-primary text-on-primary-container px-4 py-2 rounded-xl font-label-caps text-label-caps font-bold hover:brightness-110 active:scale-95 transition-all">Sign In</button>
+        </div>
     </div>
 </header>
 
