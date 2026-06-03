@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "buildCommand": "node src/build.js",
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/go/:slug",
+      "destination": "/api/redirect?slug=:slug"
+    },
+    {
+      "source": "/api/publish",
+      "destination": "/api/publish.js"
+    }
+  ]
+}

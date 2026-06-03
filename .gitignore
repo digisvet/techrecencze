@@ -1,0 +1,5 @@
+node_modules/
+public/
+api/redirects.json
+.DS_Store
+*.log

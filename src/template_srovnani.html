@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html class="dark" lang="cs">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>{{TITLE}} | tech-recenze.cz</title>
+    <meta name="description" content="{{DESCRIPTION}}"/>
+    <link rel="canonical" href="https://tech-recenze.cz/srovnani/{{SLUG}}/" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "inverse-surface": "#dae2fd",
+                "on-secondary": "#233143",
+                "on-tertiary-container": "#00486a",
+                "inverse-on-surface": "#283044",
+                "error-container": "#93000a",
+                "tertiary-fixed": "#c9e6ff",
+                "surface-container-low": "#131b2e",
+                "on-primary": "#00354a",
+                "tertiary-container": "#43bbff",
+                "inverse-primary": "#00668a",
+                "surface-container-highest": "#2d3449",
+                "on-tertiary": "#00344d",
+                "on-secondary-fixed-variant": "#39485a",
+                "on-secondary-container": "#a7b6cc",
+                "on-primary-fixed": "#001e2c",
+                "background": "#0b1326",
+                "on-error": "#690005",
+                "on-secondary-fixed": "#0d1c2d",
+                "secondary-fixed-dim": "#b9c8de",
+                "surface-tint": "#7bd0ff",
+                "secondary-container": "#39485a",
+                "outline-variant": "#3e484f",
+                "secondary": "#b9c8de",
+                "outline": "#87929a",
+                "surface-container-high": "#222a3d",
+                "on-primary-fixed-variant": "#004c69",
+                "surface-variant": "#2d3449",
+                "secondary-fixed": "#d4e4fa",
+                "on-surface-variant": "#bdc8d1",
+                "primary-container": "#38bdf8",
+                "tertiary-fixed-dim": "#89ceff",
+                "surface-dim": "#0b1326",
+                "on-tertiary-fixed-variant": "#004c6e",
+                "primary-fixed-dim": "#7bd0ff",
+                "tertiary": "#98d3ff",
+                "surface-bright": "#31394d",
+                "on-surface": "#dae2fd",
+                "on-primary-container": "#004965",
+                "primary": "#38bdf8",
+                "error": "#ffb4ab",
+                "primary-fixed": "#c4e7ff",
+                "on-background": "#dae2fd",
+                "surface": "#0b1326",
+                "surface-container-lowest": "#060e20",
+                "on-error-container": "#ffdad6",
+                "surface-container": "#171f33",
+                "on-tertiary-fixed": "#001e2f"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "margin-mobile": "16px",
+                "stack-sm": "8px",
+                "container-max": "1280px",
+                "unit": "4px",
+                "stack-md": "24px",
+                "gutter": "24px",
+                "section-gap": "80px",
+                "stack-lg": "48px"
+            },
+            "fontFamily": {
+                "label-caps": ["Inter"],
+                "code-data": ["JetBrains Mono"],
+                "body-lg": ["Inter"],
+                "display-xl": ["Inter"],
+                "body-md": ["Inter"],
+                "headline-md": ["Inter"],
+                "headline-lg-mobile": ["Inter"],
+                "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "code-data": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "display-xl": ["60px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "headline-lg-mobile": ["30px", {"lineHeight": "38px", "fontWeight": "700"}],
+                "headline-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(23, 31, 51, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0b1326;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #39485a;
+            border-radius: 10px;
+        }
+    </style>
+    <!-- FAQ Schema integration -->
+    {{FAQ_SCHEMA}}
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-gutter h-16 max-w-container-max mx-auto bg-background border-b border-outline-variant/30">
+    <div class="flex items-center gap-8">
+        <a class="font-headline-md text-headline-md font-bold text-primary tracking-tighter" href="/">tech-recenze.cz</a>
+        <nav class="hidden md:flex gap-6">
+            <a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-caps text-label-caps" href="/category/chytra-domacnost/">Chytrá domácnost</a>
+            <a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-caps text-label-caps" href="/category/audio/">Audio</a>
+            <a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-caps text-label-caps" href="/category/gadgets/">Gadgety</a>
+        </nav>
+    </div>
+    <div class="flex items-center gap-4">
+        <a href="/" class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all">home</a>
+        <button class="hidden md:block bg-primary text-on-primary-container px-4 py-2 rounded-xl font-label-caps text-label-caps font-bold hover:brightness-110 active:scale-95 transition-all">Sign In</button>
+    </div>
+</header>
+
+<main class="mt-24 mb-section-gap max-w-container-max mx-auto px-margin-mobile md:px-gutter">
+    <div class="mb-stack-lg">
+        <div class="flex items-center gap-2 text-primary mb-stack-sm">
+            <span class="font-label-caps text-label-caps px-2 py-0.5 bg-primary/10 rounded">{{CATEGORY}}</span>
+            <span class="text-outline-variant">•</span>
+            <span class="font-label-caps text-label-caps">SROVNÁNÍ & TESTY 2026</span>
+        </div>
+        <h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4 leading-tight">
+            {{TITLE}}
+        </h1>
+        <p class="text-on-surface-variant text-body-lg font-body-lg max-w-3xl mb-6">
+            {{DESCRIPTION}}
+        </p>
+    </div>
+
+    <!-- 1. Comparison Table -->
+    <section class="glass-card rounded-2xl overflow-hidden mb-section-gap border border-outline-variant/20 shadow-2xl">
+        <div class="p-6 border-b border-outline-variant/10 bg-[#0e172e]">
+            <h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">view_list</span> Srovnávací tabulka produktů
+            </h2>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse font-body-md text-sm md:text-base">
+                <thead>
+                    <tr class="bg-surface-container border-b border-primary/50 text-on-surface font-bold">
+                        <th class="p-4 w-16 text-center">Pořadí</th>
+                        <th class="p-4">Název produktu</th>
+                        <th class="p-4 text-center">Hodnocení</th>
+                        <th class="p-4">Ocenění / Výhoda</th>
+                        <th class="p-4 text-center">Cena</th>
+                        <th class="p-4 hidden lg:table-cell">Klíčové parametry</th>
+                        <th class="p-4 text-center">Odkaz</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant/10">
+                    {{COMPARISON_TABLE_ROWS}}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 2. Detailed Product Summaries -->
+    <section class="mb-section-gap space-y-gutter">
+        <h2 class="font-headline-lg text-headline-lg text-on-surface px-2 mb-stack-md flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">reviews</span> Podrobné hodnocení produktů
+        </h2>
+        {{PRODUCT_SUMMARIES}}
+    </section>
+
+    <!-- 3. Long-form Buying Guide (Jak vybrat) -->
+    <section class="glass-card rounded-2xl p-8 mb-section-gap border border-outline-variant/10">
+        <h2 class="font-headline-lg text-headline-lg text-on-surface mb-6 pb-4 border-b border-outline-variant/20 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">help_center</span> Jak vybrat nejlepší {{CATEGORY_LOWER}}?
+        </h2>
+        <div class="prose prose-invert max-w-none space-y-stack-md text-on-surface-variant leading-relaxed">
+            {{CONTENT}}
+        </div>
+    </section>
+
+    <!-- 4. FAQ Section -->
+    <section class="glass-card rounded-2xl p-8 border border-outline-variant/10">
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-6 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">question_answer</span> Často kladené otázky (FAQ)
+        </h3>
+        <div class="space-y-4">
+            {{FAQ_ACCORDION}}
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="w-full py-stack-lg px-margin-mobile md:px-gutter max-w-container-max mx-auto flex flex-col gap-stack-md border-t border-outline-variant/20 bg-surface-container-lowest">
+    <div class="flex flex-col md:flex-row justify-between items-start gap-stack-md">
+        <div class="max-w-md">
+            <span class="font-headline-md text-headline-md text-on-surface font-bold mb-2 block">tech-recenze.cz</span>
+            <p class="text-on-surface-variant font-body-md mb-4">
+                Váš průvodce světem technologií. Srovnáváme pro vás chytré hračky, audio a vybavení pro moderní domácnost s důrazem na parametry a reálné uživatelské zkušenosti.
+            </p>
+        </div>
+        <div class="grid grid-cols-2 gap-stack-lg">
+            <div class="flex flex-col gap-3">
+                <span class="font-label-caps text-label-caps text-primary">NAVIGACE</span>
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="/">Domů</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="/sitemap.xml">Sitemap</a>
+            </div>
+            <div class="flex flex-col gap-3">
+                <span class="font-label-caps text-label-caps text-primary">INFO</span>
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="/o-nas/">O nás</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="/kontakt/">Kontakt</a>
+            </div>
+        </div>
+    </div>
+    <div class="p-4 bg-surface-container rounded-xl border border-outline-variant/10 text-on-surface-variant text-sm italic leading-relaxed">
+        <span class="font-bold text-on-surface block mb-1">Informace pro čtenáře:</span>
+        Články na tech-recenze.cz mohou obsahovat partnerské (affiliate) odkazy. Pokud si zakoupíte produkt prostřednictvím těchto odkazů, můžeme obdržet malou provizi, která nám pomáhá udržovat tento web v chodu. Pro vás se cena produktu nemění.
+    </div>
+    <div class="flex justify-between items-center pt-stack-md border-t border-outline-variant/10">
+        <span class="text-on-surface-variant font-label-caps text-label-caps">© 2026 tech-recenze.cz</span>
+    </div>
+</footer>
+
+<!-- Mobile Sticky Call-To-Action Banner -->
+<div id="mobile-sticky-cta" class="md:hidden fixed bottom-0 left-0 w-full bg-[#131b2e]/95 backdrop-blur-md border-t border-primary/30 p-3 z-50 flex items-center justify-between transition-transform duration-300 translate-y-full">
+    <div class="flex flex-col max-w-[60%]">
+        <span class="text-[10px] text-primary font-bold font-label-caps uppercase tracking-wider">Top doporučení</span>
+        <span class="text-xs text-on-surface font-bold truncate" id="sticky-product-name">Product Name</span>
+    </div>
+    <a href="" id="sticky-product-link" target="_blank" rel="noopener sponsored" class="bg-primary text-on-primary-container px-4 py-2 rounded-lg text-xs font-bold font-label-caps flex items-center gap-1 shadow-lg shadow-primary/20">
+        Koupit <span class="material-symbols-outlined text-xs">shopping_cart</span>
+    </a>
+</div>
+
+<!-- Sticky CTA Banner Script -->
+<script>
+    // Show sticky mobile CTA on scroll
+    const stickyCta = document.getElementById('mobile-sticky-cta');
+    const firstTable = document.querySelector('table');
+    
+    // Set first product in table as the sticky recommendation
+    const firstProductRow = document.querySelector('tbody tr');
+    if (firstProductRow) {
+        const prodName = firstProductRow.querySelector('.prod-name').textContent;
+        const prodLink = firstProductRow.querySelector('.prod-cta-link').getAttribute('href');
+        document.getElementById('sticky-product-name').textContent = prodName;
+        document.getElementById('sticky-product-link').setAttribute('href', prodLink);
+    }
+
+    window.addEventListener('scroll', () => {
+        if (window.innerWidth < 768) {
+            // Show banner if scrolled past the comparison table
+            if (firstTable && window.scrollY > firstTable.offsetTop + 150) {
+                stickyCta.classList.remove('translate-y-full');
+            } else {
+                stickyCta.classList.add('translate-y-full');
+            }
+        }
+    });
+</script>
+</body>
+</html>

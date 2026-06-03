@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html class="dark" lang="cs">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>{{TITLE}} | tech-recenze.cz</title>
+    <meta name="description" content="{{DESCRIPTION}}"/>
+    <link rel="canonical" href="https://tech-recenze.cz/{{SLUG}}/" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "inverse-surface": "#dae2fd",
+                "on-secondary": "#233143",
+                "on-tertiary-container": "#00486a",
+                "inverse-on-surface": "#283044",
+                "error-container": "#93000a",
+                "tertiary-fixed": "#c9e6ff",
+                "surface-container-low": "#131b2e",
+                "on-primary": "#00354a",
+                "tertiary-container": "#43bbff",
+                "inverse-primary": "#00668a",
+                "surface-container-highest": "#2d3449",
+                "on-tertiary": "#00344d",
+                "on-secondary-fixed-variant": "#39485a",
+                "on-secondary-container": "#a7b6cc",
+                "on-primary-fixed": "#001e2c",
+                "background": "#0b1326",
+                "on-error": "#690005",
+                "on-secondary-fixed": "#0d1c2d",
+                "secondary-fixed-dim": "#b9c8de",
+                "surface-tint": "#7bd0ff",
+                "secondary-container": "#39485a",
+                "outline-variant": "#3e484f",
+                "secondary": "#b9c8de",
+                "outline": "#87929a",
+                "surface-container-high": "#222a3d",
+                "on-primary-fixed-variant": "#004c69",
+                "surface-variant": "#2d3449",
+                "secondary-fixed": "#d4e4fa",
+                "on-surface-variant": "#bdc8d1",
+                "primary-container": "#38bdf8",
+                "tertiary-fixed-dim": "#89ceff",
+                "surface-dim": "#0b1326",
+                "on-tertiary-fixed-variant": "#004c6e",
+                "primary-fixed-dim": "#7bd0ff",
+                "tertiary": "#98d3ff",
+                "surface-bright": "#31394d",
+                "on-surface": "#dae2fd",
+                "on-primary-container": "#004965",
+                "primary": "#38bdf8",
+                "error": "#ffb4ab",
+                "primary-fixed": "#c4e7ff",
+                "on-background": "#dae2fd",
+                "surface": "#0b1326",
+                "surface-container-lowest": "#060e20",
+                "on-error-container": "#ffdad6",
+                "surface-container": "#171f33",
+                "on-tertiary-fixed": "#001e2f"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "margin-mobile": "16px",
+                "stack-sm": "8px",
+                "container-max": "1280px",
+                "unit": "4px",
+                "stack-md": "24px",
+                "gutter": "24px",
+                "section-gap": "80px",
+                "stack-lg": "48px"
+            },
+            "fontFamily": {
+                "label-caps": ["Inter"],
+                "code-data": ["JetBrains Mono"],
+                "body-lg": ["Inter"],
+                "display-xl": ["Inter"],
+                "body-md": ["Inter"],
+                "headline-md": ["Inter"],
+                "headline-lg-mobile": ["Inter"],
+                "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "code-data": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "display-xl": ["60px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "headline-lg-mobile": ["30px", {"lineHeight": "38px", "fontWeight": "700"}],
+                "headline-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(23, 31, 51, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0b1326;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #39485a;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-gutter h-16 max-w-container-max mx-auto bg-background border-b border-outline-variant/30">
+    <div class="flex items-center gap-8">
+        <a class="font-headline-md text-headline-md font-bold text-primary tracking-tighter" href="/">tech-recenze.cz</a>
+        <nav class="hidden md:flex gap-6">
+            <a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-caps text-label-caps" href="/category/chytra-domacnost/">Chytrá domácnost</a>
+            <a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-caps text-label-caps" href="/category/audio/">Audio</a>
+            <a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-caps text-label-caps" href="/category/gadgets/">Gadgety</a>
+        </nav>
+    </div>
+    <div class="flex items-center gap-4">
+        <a href="/" class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all">home</a>
+        <button class="hidden md:block bg-primary text-on-primary-container px-4 py-2 rounded-xl font-label-caps text-label-caps font-bold hover:brightness-110 active:scale-95 transition-all">Sign In</button>
+    </div>
+</header>
+
+<main class="mt-24 mb-section-gap max-w-container-max mx-auto px-margin-mobile md:px-gutter">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+        <!-- Main Content Area -->
+        <article class="lg:col-span-8">
+            <!-- 1. Header -->
+            <div class="mb-stack-lg">
+                <div class="flex items-center gap-2 text-primary mb-stack-sm">
+                    <span class="font-label-caps text-label-caps px-2 py-0.5 bg-primary/10 rounded">{{CATEGORY}}</span>
+                    <span class="text-outline-variant">•</span>
+                    <span class="font-label-caps text-label-caps">RECENZE</span>
+                </div>
+                <h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4 leading-tight">
+                    {{TITLE}}
+                </h1>
+                <div class="flex items-center gap-4 text-on-surface-variant font-label-caps text-label-caps">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center">
+                            <span class="material-symbols-outlined text-sm">person</span>
+                        </div>
+                        <span>Redakce Tech-Recenze</span>
+                    </div>
+                    <span class="text-outline-variant">|</span>
+                    <span>{{DATE}}</span>
+                    <span class="text-outline-variant">|</span>
+                    <div class="flex items-center gap-1">
+                        <span class="material-symbols-outlined text-sm">schedule</span>
+                        <span>{{READ_TIME}} min čtení</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Product Summary Card -->
+            <section class="glass-card rounded-xl overflow-hidden mb-stack-lg">
+                <div class="flex flex-col md:flex-row">
+                    <div class="md:w-1/2 relative h-64 md:h-auto min-h-[300px]">
+                        <img alt="{{TITLE}}" class="absolute inset-0 w-full h-full object-cover" src="{{IMAGE}}"/>
+                        <div class="absolute top-4 left-4 bg-primary text-on-primary-container px-3 py-1 rounded-full font-bold text-label-caps shadow-lg shadow-primary/20">{{RATING}} / 5</div>
+                    </div>
+                    <div class="md:w-1/2 p-stack-md flex flex-col justify-between">
+                        <div>
+                            <h2 class="font-headline-md text-headline-md text-on-surface mb-2">{{TITLE}}</h2>
+                            <p class="text-on-surface-variant mb-stack-md leading-relaxed">
+                                {{DESCRIPTION}}
+                            </p>
+                        </div>
+                        <!-- Redirect link to dynamic sponsor router rel="noopener sponsored" -->
+                        <a class="w-full bg-primary text-on-primary-container py-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:brightness-110 transition-all active:scale-95 group shadow-lg shadow-primary/20" href="/go/{{SLUG}}" target="_blank" rel="noopener sponsored">
+                            <span>{{AFFILIATE_BUTTON_TEXT}}</span>
+                            <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">shopping_cart</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Pros & Cons -->
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter mb-stack-lg">
+                <div class="p-6 bg-green-500/5 border border-green-500/20 rounded-xl">
+                    <h3 class="font-label-caps text-label-caps text-green-400 mb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined">thumb_up</span> KLADY
+                    </h3>
+                    <ul class="space-y-3">
+                        {{PROS}}
+                    </ul>
+                </div>
+                <div class="p-6 bg-error-container/5 border border-error-container/20 rounded-xl">
+                    <h3 class="font-label-caps text-label-caps text-error mb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined">thumb_down</span> ZÁPORY
+                    </h3>
+                    <ul class="space-y-3">
+                        {{CONS}}
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 4. In-depth Review Content -->
+            <div class="prose prose-invert max-w-none space-y-stack-md text-on-surface-variant leading-relaxed">
+                {{CONTENT}}
+            </div>
+        </article>
+
+        <!-- 5. Sidebar / Related Reviews -->
+        <aside class="lg:col-span-4 space-y-gutter">
+            <div class="glass-card p-6 rounded-xl">
+                <h3 class="font-label-caps text-label-caps text-primary mb-6 flex items-center gap-2">
+                    <span class="material-symbols-outlined">analytics</span> METRIKY EDITORŮ
+                </h3>
+                <div class="space-y-6">
+                    <div class="flex items-center justify-between">
+                        <span class="text-on-surface">Hodnocení</span>
+                        <span class="text-primary font-bold">{{RATING}} / 5</span>
+                    </div>
+                    <div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+                        <div class="h-full bg-primary" style="width: calc({{RATING}} * 20%)"></div>
+                    </div>
+                    <div class="text-sm text-on-surface-variant">
+                        Tato recenze byla vypracována na základě podrobného srovnání parametrů a analýzy uživatelských recenzí.
+                    </div>
+                </div>
+            </div>
+
+            <div class="sticky top-24 space-y-gutter">
+                <h3 class="font-headline-md text-headline-md text-on-surface px-2">Další recenze</h3>
+                <div class="space-y-4">
+                    {{RELATED_ARTICLES}}
+                </div>
+                <!-- Newsletter -->
+                <div class="bg-primary p-6 rounded-xl shadow-lg shadow-primary/20">
+                    <h4 class="text-on-primary-container font-headline-md text-headline-md mb-2">Nepropásněte novinky</h4>
+                    <p class="text-on-primary-container/80 text-body-md mb-4">Dostávejte nejnovější recenze přímo do vaší schránky.</p>
+                    <div class="flex flex-col gap-2">
+                        <input class="bg-surface-container-lowest border-none rounded-lg p-3 text-on-surface font-body-md focus:ring-2 focus:ring-on-primary-container outline-none" placeholder="Váš e-mail" type="email"/>
+                        <button class="bg-on-primary-container text-primary py-3 rounded-lg font-bold hover:opacity-90 transition-all">Odebírat</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="w-full py-stack-lg px-margin-mobile md:px-gutter max-w-container-max mx-auto flex flex-col gap-stack-md border-t border-outline-variant/20 bg-surface-container-lowest">
+    <div class="flex flex-col md:flex-row justify-between items-start gap-stack-md">
+        <div class="max-w-md">
+            <span class="font-headline-md text-headline-md text-on-surface font-bold mb-2 block">tech-recenze.cz</span>
+            <p class="text-on-surface-variant font-body-md mb-4">
+                Váš průvodce světem technologií. Srovnáváme pro vás chytré hračky, audio a vybavení pro moderní domácnost s důrazem na parametry a reálné uživatelské zkušenosti.
+            </p>
+        </div>
+        <div class="grid grid-cols-2 gap-stack-lg">
+            <div class="flex flex-col gap-3">
+                <span class="font-label-caps text-label-caps text-primary">NAVIGACE</span>
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="/">Domů</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="/sitemap.xml">Sitemap</a>
+            </div>
+            <div class="flex flex-col gap-3">
+                <span class="font-label-caps text-label-caps text-primary">INFO</span>
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="/o-nas/">O nás</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="/kontakt/">Kontakt</a>
+            </div>
+        </div>
+    </div>
+    <div class="p-4 bg-surface-container rounded-xl border border-outline-variant/10 text-on-surface-variant text-sm italic leading-relaxed">
+        <span class="font-bold text-on-surface block mb-1">Informace pro čtenáře:</span>
+        Články na tech-recenze.cz mohou obsahovat partnerské (affiliate) odkazy. Pokud si zakoupíte produkt prostřednictvím těchto odkazů, můžeme obdržet malou provizi, která nám pomáhá udržovat tento web v chodu. Pro vás se cena produktu nemění.
+    </div>
+    <div class="flex justify-between items-center pt-stack-md border-t border-outline-variant/10">
+        <span class="text-on-surface-variant font-label-caps text-label-caps">© 2026 tech-recenze.cz</span>
+    </div>
+</footer>
+
+<!-- Subtle atmospheric effect -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none z-[-1] overflow-hidden">
+    <div class="absolute top-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-primary/5 blur-[120px]"></div>
+    <div class="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-tertiary/5 blur-[120px]"></div>
+</div>
+</body>
+</html>
