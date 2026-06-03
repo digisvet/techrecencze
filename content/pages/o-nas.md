@@ -31,9 +31,8 @@ Na základě shromážděných dat vypočítáváme výsledné skóre produktu (
 
 Provoz tohoto webu, hosting, aktualizace dat a práce redaktorů stojí nemalé úsilí a finance. Abychom mohli obsah poskytovat zcela zdarma a bez otravných vyskakovacích bannerů, využíváme tzv. **affiliate marketing** (partnerský marketing).
 
-* Pokud kliknete na odkaz (např. *Koupit na Alza.cz*) a produkt si zakoupíte, prodejce nám vyplatí malou provizi z prodeje.
-* **Pro vás se cena produktu nijak nemění** – je naprosto stejná, jako kdybyste na e-shop přišli přímo.
 * Affiliate odkazy jsou na našem webu implementovány bezpečně přes přesměrování `/go/[slug]`, které má nastaven tag `noindex` a `rel="noopener sponsored"`, abychom chránili soukromí našich uživatelů i doporučení vyhledávačů.
+
 
 ## Naše nezávislost je na prvním místě
 
